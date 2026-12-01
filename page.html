@@ -1,0 +1,668 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.imk{--red:#BC0000;--blue:#00008C;--gred:linear-gradient(90deg,#5C0000 0%,#BC0000 100%);--gblue:linear-gradient(90deg,#000040 0%,#00008C 100%);--gbrand:#00008C;
+  font-family:"Open Sans",var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:44px;max-width:1160px;margin:0 auto;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.imk *{box-sizing:border-box}
+.imk p{margin:0}
+.imk .muted{color:var(--color-fg-muted)}
+.imk h1,.imk h2,.imk h3,.imk .big,.imk .pv,.imk .pmv,.imk .rval b,.imk .rnum,.imk .tk .n,.imk .avatar,.imk .ptab thead tr.grp th,.imk .vc .sc .v{font-family:Poppins,var(--font-anthropic-sans)}
+.imk .hero{display:flex;flex-direction:column;gap:12px;padding-bottom:26px;border-bottom:1px solid var(--color-border-line)}
+.imk .brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--color-fg-muted)}
+.imk .brand i{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--gbrand)}
+.imk h1{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0}
+.imk .meta{display:flex;flex-wrap:wrap;gap:8px}
+.imk .pill{font-size:12px;font-weight:500;border:1px solid var(--color-border-line);border-radius:999px;padding:4px 12px;background:var(--color-panel);color:var(--color-fg-muted)}
+.imk .info{display:flex;gap:12px;align-items:flex-start;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--color-fg-muted);max-width:900px}
+.imk .info b{color:var(--color-fg);font-weight:600}
+.imk .info .ic{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gbrand);color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.imk .sec{display:flex;flex-direction:column;gap:16px}
+.imk .sechd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.imk h2{font-size:20px;font-weight:650;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px}
+.imk h2::before{content:"";width:5px;height:20px;border-radius:3px;background:#BC0000;flex:none}
+.imk h3{font-size:16px;font-weight:600;margin:0}
+.imk .sub{font-size:13px;color:var(--color-fg-muted);margin-top:4px}
+.imk .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(0,0,40,.04),0 6px 18px rgba(0,0,40,.04)}
+.imk .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.imk .kpi{display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.imk .kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--gbrand);opacity:.9}
+.imk .kpi .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-fg-muted)}
+.imk .big{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.imk .split{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.imk .splitbar{display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--cds-chart-grid);gap:2px}
+.imk .splitbar i{display:block;height:100%}
+.imk .splitlbl{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.imk .splitlbl b{color:var(--color-fg);font-weight:600}
+.imk .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.imk .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.imk .person{display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;padding-top:24px}
+.imk .person::before,.imk .ccard::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--pg)}
+.imk .phd{display:flex;align-items:center;gap:10px}
+.imk .avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#FFFFFF;background:var(--pg);flex:none}
+.imk .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.imk .pl{font-size:12px;color:var(--color-fg-muted)}
+.imk .pv{font-size:24px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.imk .pmonths{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.imk .pm{background:color-mix(in srgb,var(--pc) 5%,var(--color-panel));border:1px solid var(--color-border-line);border-radius:10px;padding:8px 10px}
+.imk .pm .pl{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.imk .pmv{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.imk .old{font-size:12px;color:var(--color-fg-muted);border-top:1px dashed var(--color-border-line);padding-top:12px}
+.imk .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--color-border-line);border-radius:999px;padding:3px;background:var(--color-panel)}
+.imk .seg button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--color-fg-muted);padding:6px 14px;border-radius:999px;cursor:pointer}
+.imk .seg button.on{background:var(--gbrand);color:#FFFFFF}
+.imk .filters{display:flex;gap:8px;flex-wrap:wrap}
+.imk .chart{position:relative;min-height:270px}
+.imk .chart svg text{fill:var(--cds-text-secondary);font-size:12px;font-family:var(--font-anthropic-sans)}
+.imk .chart svg text.vl{fill:var(--color-fg);font-weight:600}
+.imk .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;z-index:2}
+.imk .legend{display:flex;gap:16px;font-size:13px;color:var(--color-fg-muted);margin-bottom:8px}
+.imk .legend i{width:22px;height:9px;border-radius:5px;display:inline-block;margin-right:6px;vertical-align:middle}
+.imk table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+.imk th,.imk td{padding:12px 14px;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.imk tbody tr:last-child td{border-bottom:0}
+.imk th:first-child,.imk td:first-child{text-align:left}
+.imk thead th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-fg-muted);background:var(--color-bg)}
+.imk td.l{text-align:left}
+.imk td.t{text-align:left;white-space:normal;min-width:240px;max-width:420px;line-height:1.4}
+.imk .zero{color:var(--color-fg-muted)}
+.imk .tw,.imk .ptw{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:14px;background:var(--color-panel);box-shadow:0 1px 2px rgba(0,0,40,.04),0 6px 18px rgba(0,0,40,.04)}
+.imk .tw tbody tr:hover td{background:var(--color-bg)}
+.imk .ptab th,.imk .ptab td{padding:13px 16px}
+.imk .ptab thead tr.grp th{font-size:14px;font-weight:700;padding:10px 16px;border-bottom:0;text-align:center;text-transform:none;letter-spacing:0;color:var(--color-fg)}
+.imk .ptab thead tr.grp th.gi{background:color-mix(in srgb,#BC0000 9%,var(--color-panel));box-shadow:inset 0 4px 0 #BC0000}
+.imk .ptab thead tr.grp th.gm{background:color-mix(in srgb,#00008C 9%,var(--color-panel));box-shadow:inset 0 4px 0 #00008C}
+.imk .ptab thead tr.grp th.gt{background:var(--color-bg);box-shadow:inset 0 4px 0 var(--color-fg-muted)}
+.imk .ptab thead tr.sub th.gi{background:color-mix(in srgb,#BC0000 5%,var(--color-panel))}
+.imk .ptab thead tr.sub th.gm{background:color-mix(in srgb,#00008C 5%,var(--color-panel))}
+.imk .ptab td.gi{background:color-mix(in srgb,#BC0000 2.5%,var(--color-panel))}
+.imk .ptab td.gm{background:color-mix(in srgb,#00008C 2.5%,var(--color-panel))}
+.imk .ptab td.gt{background:var(--color-bg);font-weight:600}
+.imk .ptab th.sep,.imk .ptab td.sep{border-left:2px solid var(--color-border-line)}
+.imk .ptab td.rev{font-weight:700}
+.imk .ptab tr.tot td{border-top:2px solid var(--color-fg-muted);font-weight:700;font-size:15px}
+.imk .plat,.imk .ctype{display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.imk .plat i,.imk .ctype i{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.imk .ctwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(600px,100%),1fr));gap:16px}
+.imk .ccard{padding:0;overflow:hidden;position:relative}
+.imk .ccard .chd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 20px 14px;background:color-mix(in srgb,var(--pc) 4%,var(--color-panel));border-bottom:1px solid var(--color-border-line)}
+.imk .ccard .who{display:flex;align-items:center;gap:10px}
+.imk .ccard .tot{font-size:13px;color:var(--color-fg-muted)}
+.imk .ccard .tot b{color:var(--color-fg)}
+.imk .ccard .ctw{overflow-x:auto}
+.imk .ccard thead th{background:var(--color-panel)}
+.imk .ccard td.rev{font-weight:700}
+.imk .lpp{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.imk .lpp .bar{width:64px;height:7px;border-radius:4px;background:var(--cds-chart-grid);overflow:hidden}
+.imk .lpp .bar i{display:block;height:100%;background:var(--pg)}
+.imk .rank{display:flex;flex-direction:column;padding:8px 20px}
+.imk .rrow{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--color-border-line)}
+.imk .rrow:last-child{border-bottom:0}
+.imk .rnum{font-size:15px;font-weight:700;color:var(--color-fg-muted);text-align:center}
+.imk .rmain{display:flex;flex-direction:column;gap:5px;min-width:0}
+.imk .rtitle{font-size:14px;font-weight:600;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.imk .rmeta{font-size:12px;color:var(--color-fg-muted)}
+.imk .rbar{height:6px;border-radius:3px;background:var(--cds-chart-grid);overflow:hidden}
+.imk .rbar i{display:block;height:100%}
+.imk .rval{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.imk .rval b{display:block;font-size:15px;font-weight:700}
+.imk .rval span{font-size:12px;color:var(--color-fg-muted)}
+.imk details.all summary{cursor:pointer;font-size:14px;font-weight:600;padding:8px 0}
+.imk .t3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.imk .vc{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,40,.04),0 6px 18px rgba(0,0,40,.06)}
+.imk .vc .th{position:relative;aspect-ratio:16/9;background:var(--color-bg);display:block;overflow:hidden}
+.imk .vc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.imk .vc a.th:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion: no-preference){.imk .vc .th img{transition:transform var(--cds-dur-slow) var(--cds-ease-out)}}
+.imk .vc .rk{position:absolute;top:10px;left:10px;background:#00008C;color:#FFFFFF;font-family:Poppins,var(--font-anthropic-sans);font-weight:700;font-size:13px;padding:4px 11px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.imk .vc .rk.r1{background:#BC0000}
+.imk .vc .noimg{display:flex;align-items:center;justify-content:center;height:100%;color:var(--color-fg-muted);font-size:12px}
+.imk .vc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.imk .vc .tt{font-weight:600;font-size:14px;line-height:1.38;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.imk .vc .who{font-size:12px;color:var(--color-fg-muted)}
+.imk .vc .sc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto;border-top:1px solid var(--color-border-line);padding-top:12px}
+.imk .vc .sc .l{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--color-fg-muted)}
+.imk .vc .sc .v{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.imk .tk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.imk .tk li{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--color-border-line);font-size:15px;line-height:1.55}
+.imk .tk li:first-child{padding-top:0}
+.imk .tk li:last-child{border-bottom:0;padding-bottom:0}
+.imk .tk .n{width:28px;height:28px;border-radius:8px;background:var(--gbrand);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.imk .tk b{font-weight:650}
+.imk .tk .lead{font-weight:600}
+.imk details.how{font-size:13px;color:var(--color-fg-muted);border-top:1px solid var(--color-border-line);padding-top:16px}
+.imk details.how summary{cursor:pointer;font-weight:600;color:var(--color-fg)}
+.imk details.how li{margin:6px 0;line-height:1.55}
+.imk .foot{font-size:12px;color:var(--color-fg-muted)}
+</style>
+
+<div class="imk">
+  <header class="hero" id="top">
+    <div class="brand"><i></i>IMK · HYROS Tracking</div>
+    <h1>IMK Social Media Report</h1>
+    <div class="meta"><span class="pill" data-draw="period">—</span><span class="pill">Indu Agrawal &amp; Mitesh Khatri</span><span class="pill">YouTube · Instagram · Bio Link</span><span class="pill">Same method as HYROS widget</span></div>
+    <div class="info" id="fresh-note"><span class="ic">i</span><p><b>Leads</b> are new people only, who entered HYROS for the first time through a video's link. <b>Sales and revenue</b> come from new customers only, credited to the link they clicked last (organic clicks only), exactly like the HYROS widget.</p></div>
+  </header>
+
+  <section class="sec" id="overview">
+    <div class="sechd"><div><h2>Overview</h2><p class="sub">All tracked video links, <span data-draw="period">—</span></p></div></div>
+    <div class="kpis">
+      <div class="card kpi" id="kpi-leads"><div class="lbl">New leads</div><div class="big dash-skeleton" data-draw="kbig" data-f="leads">—</div><div class="split" data-draw="ksplit" data-f="leads"></div></div>
+      <div class="card kpi" id="kpi-sales"><div class="lbl">Sales · new customers</div><div class="big dash-skeleton" data-draw="kbig" data-f="sales">—</div><div class="split" data-draw="ksplit" data-f="sales"></div></div>
+      <div class="card kpi" id="kpi-rev"><div class="lbl">Revenue · new customers</div><div class="big dash-skeleton" data-draw="kbig" data-f="revenue">—</div><div class="split" data-draw="ksplit" data-f="revenue"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="people">
+    <div class="sechd"><div><h2>Indu Agrawal vs Mitesh Khatri</h2><p class="sub">Totals for the whole period and revenue by month</p></div></div>
+    <div class="people">
+      <div class="card person" id="p-indu" data-draw="pcard" data-who="indu" data-name="Indu"></div>
+      <div class="card person" id="p-mitesh" data-draw="pcard" data-who="mitesh" data-name="Mitesh"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="trend">
+    <div class="sechd">
+      <div><h2>Month by month</h2><p class="sub">Leads by the month they joined HYROS; sales and revenue by the month of the sale</p></div>
+      <div class="seg" id="seg-metric" role="group" aria-label="Metric"><button type="button" class="on" data-metric="leads">Leads</button><button type="button" data-metric="sales">Sales</button><button type="button" data-metric="revenue">Revenue</button></div>
+    </div>
+    <div class="card">
+      <div class="legend" data-draw="legend"></div>
+      <div class="chart" id="chart-month" data-draw="bars" data-source="pivot"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="platform">
+    <div class="sechd">
+      <div><h2>Platform-wise detail</h2><p class="sub">Indu Agrawal and Mitesh Khatri side by side, with the combined total</p></div>
+      <div class="seg" role="group" aria-label="Period" data-draw="pmseg"></div>
+    </div>
+    <div class="ptw">
+      <table class="ptab" data-source="pivot" data-row-key="id">
+        <thead>
+          <tr class="grp"><th></th><th colspan="3" class="sep gi">Indu Agrawal</th><th colspan="3" class="sep gm">Mitesh Khatri</th><th colspan="3" class="sep gt">Total</th></tr>
+          <tr class="sub"><th data-field="platform">Platform</th><th data-field="indu_leads" class="sep gi">Leads</th><th data-field="indu_sales" class="gi">Sales</th><th data-field="indu_revenue" class="gi">Revenue</th><th data-field="mitesh_leads" class="sep gm">Leads</th><th data-field="mitesh_sales" class="gm">Sales</th><th data-field="mitesh_revenue" class="gm">Revenue</th><th data-field="total_leads" class="sep gt">Leads</th><th data-field="total_sales" class="gt">Sales</th><th data-field="total_revenue" class="gt">Revenue</th></tr>
+        </thead>
+        <tbody data-draw="ptable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="content">
+    <div class="sechd"><div><h2>Content posted vs results</h2><p class="sub">Posts from the tracking sheet and what each content type brought in, for the month you pick</p></div><div class="seg" role="group" aria-label="Month" data-draw="emseg"></div></div>
+    <div class="ctwrap">
+      <div class="card ccard" id="c-indu" data-who="Indu">
+        <div class="chd"><div class="who"><div class="avatar">IA</div><h3>Indu Agrawal</h3></div><div class="tot" data-draw="efftot" data-who="Indu"></div></div>
+        <div class="ctw"><table data-source="format_eff" data-row-key="id">
+          <thead><tr><th data-field="type">Content type</th><th data-field="videos">Posted</th><th data-field="leads">New leads</th><th data-field="leads_per_video">Leads / post</th><th data-field="sales">Sales</th><th data-field="revenue">Revenue</th></tr></thead>
+          <tbody data-draw="efftable" data-who="Indu"></tbody>
+        </table></div>
+      </div>
+      <div class="card ccard" id="c-mitesh" data-who="Mitesh">
+        <div class="chd"><div class="who"><div class="avatar">MK</div><h3>Mitesh Khatri</h3></div><div class="tot" data-draw="efftot" data-who="Mitesh"></div></div>
+        <div class="ctw"><table data-source="format_eff" data-row-key="id">
+          <thead><tr><th data-field="type">Content type</th><th data-field="videos">Posted</th><th data-field="leads">New leads</th><th data-field="leads_per_video">Leads / post</th><th data-field="sales">Sales</th><th data-field="revenue">Revenue</th></tr></thead>
+          <tbody data-draw="efftable" data-who="Mitesh"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="top-videos">
+    <div class="sechd">
+      <div><h2>Top 10 videos &amp; links</h2><p class="sub">Ranked by revenue, then new leads</p></div>
+      <div class="filters">
+        <select class="dash-select" id="vid-who" aria-label="Person"><option value="">Both</option><option value="Indu">Indu Agrawal</option><option value="Mitesh">Mitesh Khatri</option></select>
+        <select class="dash-select" id="vid-plat" aria-label="Platform"><option value="">All platforms</option><option>YouTube</option><option>Instagram</option><option>Instagram Bio Link</option></select>
+      </div>
+    </div>
+    <div class="card rank" data-draw="ranking" data-source="video_totals"></div>
+    <details class="all" id="all-videos">
+      <summary>See every video and link</summary>
+      <div class="tw">
+        <table data-source="video_totals" data-row-key="tag">
+          <thead><tr><th data-field="video_date">Posted</th><th data-field="person">Person</th><th data-field="format">Format</th><th data-field="title">Video</th><th data-field="tag">Tag</th><th data-field="leads">New leads</th><th data-field="sales">Sales</th><th data-field="revenue">Revenue</th></tr></thead>
+          <tbody data-draw="vtable"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" id="top3">
+    <div class="sechd">
+      <div><h2>Top 3 videos of the month</h2><p class="sub">YouTube videos ranked by revenue from new customers, then sales and leads</p></div>
+      <div class="filters">
+        <div class="seg" id="seg-tperson" role="group" aria-label="Person"><button type="button" class="on" data-tperson="ALL">Both</button><button type="button" data-tperson="Indu">Indu Agrawal</button><button type="button" data-tperson="Mitesh">Mitesh Khatri</button></div>
+        <div class="seg" role="group" aria-label="Month" data-draw="tmseg"></div>
+      </div>
+    </div>
+    <div class="t3" data-draw="top3" data-source="top3"></div>
+  </section>
+
+  <section class="sec" id="insights">
+    <div class="sechd"><div><h2>Key takeaways</h2><p class="sub">What the numbers say, in short</p></div></div>
+    <div class="card">
+      <ol class="tk dash-skeleton" data-draw="takeaways"></ol>
+    </div>
+  </section>
+
+  <details class="how" id="method">
+    <summary>How the numbers are counted</summary>
+    <ul>
+      <li><b>New lead:</b> HYROS "New Leads" for the video's tag (the <code>el=</code> value in the course link): people whose first-ever opt-in in HYROS came through that link in that month. People already in HYROS are not counted.</li>
+      <li><b>Sale:</b> the same as the HYROS widget with Attributed Value, Last clicked source = the tag, Source configuration = Only organic (paid ad clicks are ignored) and New customer configuration = Only New Customers. Revenue is in ₹, after refunds, in the month of the sale.</li>
+      <li><b>Not counted:</b> purchases by customers who had bought before, even if they came through the link. Substack links are left out.</li>
+      <li>A tag used in more than one tab is counted once. If it appears under both people, the tag's prefix decides (IA = Indu Agrawal, MK = Mitesh Khatri). If the Tags column and the link's <code>el=</code> differ, the link is used, since that is what HYROS tracks.</li>
+      <li>The dashboard refreshes every morning from HYROS and the tracking sheet.</li>
+    </ul>
+  </details>
+  <p class="foot" data-draw="foot">—</p>
+</div>
+
+<script>
+(function(){
+  const PLAT=['YouTube','Instagram','Instagram Bio Link','TOTAL'];
+  window.imkMonths=rows=>Array.from(new Set(rows.map(x=>x.month))).sort();
+  dash.calc('pivot',{
+    title:'Totals by month and platform',
+    description:'New leads, sales and revenue per person, platform and month; ALL = every month shown.',
+    inputs:['fresh'],
+    fn:(fresh)=>{
+      const out=[];const months=Array.from(new Set(fresh.map(x=>x.month))).sort();
+      for(const m of months.concat(['ALL'])){
+        for(const p of ['YouTube','Instagram','Instagram Bio Link','TOTAL']){
+          const r={id:m+'|'+p,month:m,platform:p};
+          for(const who of ['indu','mitesh','total']){
+            const rows=fresh.filter(x=>(m==='ALL'||x.month===m)&&(p==='TOTAL'||x.platform===p)&&(who==='total'||x.person.toLowerCase()===who));
+            r[who+'_leads']=d3.sum(rows,x=>+x.leads);
+            r[who+'_sales']=d3.sum(rows,x=>+x.sales);
+            r[who+'_revenue']=Math.round(d3.sum(rows,x=>+x.revenue));
+          }
+          out.push(r);
+        }
+      }
+      return out;
+    }
+  });
+  dash.calc('video_totals',{
+    title:'Results per video tag',
+    description:'New leads, sales and revenue added up per tag over every month shown, best first.',
+    inputs:['fresh'],
+    fn:(fresh)=>{
+      const g=d3.group(fresh,x=>x.tag);
+      return Array.from(g,([tag,rows])=>({tag,person:rows[0].person,platform:rows[0].platform,format:rows[0].format,video_date:rows[0].video_date,title:rows[0].title,
+        leads:d3.sum(rows,x=>+x.leads),sales:d3.sum(rows,x=>+x.sales),revenue:Math.round(d3.sum(rows,x=>+x.revenue))}))
+        .sort((a,b)=>b.revenue-a.revenue||b.sales-a.sales||b.leads-a.leads);
+    }
+  });
+  dash.calc('format_eff',{
+    title:'Posts vs results per content type',
+    description:'Per month: posts from the tracking sheet next to new leads, sales and revenue of that content type.',
+    inputs:['fresh','posting'],
+    fn:(fresh,posting)=>{
+      const map={'Long-form videos':'Long Form','YouTube Shorts':'YT Shorts','Instagram Reels':'Insta Reel'};
+      const F=fresh,P=posting,out=[];
+      for(const m of Array.from(new Set(F.map(x=>x.month))).sort()){
+      fresh=F.filter(x=>x.month===m);posting=P.filter(x=>x.month===m);
+      for(const person of ['Indu','Mitesh']){
+        for(const type of Object.keys(map)){
+          const videos=d3.sum(posting.filter(x=>x.person===person&&x.type===type),x=>+x.videos);
+          const rows=fresh.filter(x=>x.person===person&&x.format===map[type]);
+          if(!videos&&!rows.length)continue;
+          const leads=d3.sum(rows,x=>+x.leads);
+          out.push({id:person+'|'+type+'|'+m,month:m,person,type,videos,leads,leads_per_video:videos?Math.round(leads/videos*10)/10:0,sales:d3.sum(rows,x=>+x.sales),revenue:Math.round(d3.sum(rows,x=>+x.revenue))});
+        }
+        const bio=fresh.filter(x=>x.person===person&&x.format==='Bio Link');
+        if(bio.length)out.push({id:person+'|Instagram bio link|'+m,month:m,person,type:'Instagram bio link',videos:0,leads:d3.sum(bio,x=>+x.leads),leads_per_video:0,sales:d3.sum(bio,x=>+x.sales),revenue:Math.round(d3.sum(bio,x=>+x.revenue))});
+      }
+      }
+      return out;
+    }
+  });
+  dash.calc('highlights',{
+    title:'Key takeaway figures',
+    description:'Top videos, best month and platform shares used in the takeaways.',
+    inputs:['pivot','video_totals','format_eff'],
+    fn:(pivot,videos,eff)=>{
+      const t=pivot.find(r=>r.id==='ALL|TOTAL');
+      const top=videos[0]||{};
+      const topLead=videos.slice().sort((a,b)=>b.leads-a.leads)[0]||{};
+      const months=pivot.filter(r=>r.platform==='TOTAL'&&r.month!=='ALL');
+      const bm=months.slice().sort((a,b)=>b.total_revenue-a.total_revenue)[0]||{};
+      const bl=months.slice().sort((a,b)=>b.total_leads-a.total_leads)[0]||{};
+      const yt=pivot.find(r=>r.id==='ALL|YouTube')||{};
+      const ig=pivot.find(r=>r.id==='ALL|Instagram')||{};
+      const lpp=rows=>{const v=d3.sum(rows,r=>r.videos);return v?Math.round(d3.sum(rows,r=>r.leads)/v*10)/10:0;};
+      const mname=m=>m?d3.utcFormat('%B')(new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1,1))):'';
+      return [{
+        total_leads:t.total_leads,total_sales:t.total_sales,total_revenue:t.total_revenue,
+        indu_leads_share:t.total_leads?Math.round(t.indu_leads/t.total_leads*100):0,
+        mitesh_rev_share:t.total_revenue?Math.round(t.mitesh_revenue/t.total_revenue*100):0,
+        top_title:top.title,top_person:top.person,top_revenue:top.revenue,top_sales:top.sales,
+        top_share:t.total_revenue?Math.round((top.revenue||0)/t.total_revenue*100):0,
+        toplead_title:topLead.title,toplead_person:topLead.person,toplead_leads:topLead.leads,
+        best_month:mname(bm.month),best_month_revenue:bm.total_revenue,
+        best_lead_month:mname(bl.month),best_lead_month_leads:bl.total_leads,
+        yt_rev_share:t.total_revenue?Math.round((yt.total_revenue||0)/t.total_revenue*100):0,
+        yt_lead_share:t.total_leads?Math.round((yt.total_leads||0)/t.total_leads*100):0,
+        insta_leads:ig.total_leads||0,insta_sales:ig.total_sales||0,
+        longform_lpp:lpp(eff.filter(r=>r.type==='Long-form videos')),shorts_lpp:lpp(eff.filter(r=>r.type==='YouTube Shorts'))
+      }];
+    }
+  });
+  dash.calc('top3',{
+    title:'Top 3 YouTube videos per month',
+    description:'For each month and person, the three YouTube video links with the most revenue from new customers, then sales, then leads.',
+    inputs:['fresh'],
+    fn:(fresh)=>{
+      const out=[];const months=Array.from(new Set(fresh.map(x=>x.month))).sort();
+      for(const who of ['ALL','Indu','Mitesh']){
+        for(const m of months){
+          fresh.filter(x=>x.month===m&&x.platform==='YouTube'&&(who==='ALL'||x.person===who)).sort((a,b)=>(+b.revenue)-(+a.revenue)||(+b.sales)-(+a.sales)||(+b.leads)-(+a.leads)).slice(0,3)
+            .forEach((x,i)=>out.push({id:who+'|'+m+'|'+(i+1),who,month:m,rank:i+1,tag:x.tag,title:x.title,person:x.person,format:x.format,leads:+x.leads,sales:+x.sales,revenue:Math.round(+x.revenue)}));
+        }
+      }
+      return out;
+    }
+  });
+  window.IMKC=['#BC0000','#00008C'];
+  window.IMKG=['linear-gradient(90deg,#5C0000 0%,#BC0000 100%)','linear-gradient(90deg,#000040 0%,#00008C 100%)'];
+  window.imkUI={metric:'leads',month:'ALL',who:'',plat:'',tmonth:null,tperson:'ALL'};
+  window.imkINR=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+  window.imkN=n=>Math.round(n||0).toLocaleString('en-IN');
+  window.imkShort=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':n>=1e3?'₹'+(n/1e3).toFixed(1)+'k':'₹'+Math.round(n||0);
+  window.imkMark=(el,src,field,where)=>{el.setAttribute('data-source',src);el.setAttribute('data-field',field);if(where!=null){if(typeof where==='number')el.setAttribute('data-row',String(where));else el.setAttribute('data-where',where);}return el;};
+  window.imkEl=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
+  window.imkCol=who=>who==='indu'||who==='Indu'?window.IMKC[0]:window.IMKC[1];
+  window.imkGrad=who=>who==='indu'||who==='Indu'?window.IMKG[0]:window.IMKG[1];
+  window.imkWho=p=>p==='Indu'?'Indu Agrawal':'Mitesh Khatri';
+  window.imkMon=(m,f)=>d3.utcFormat(f||'%b')(new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1,1)));
+  window.imkPlatCol={'YouTube':'#BC0000','Instagram':'#00008C','Instagram Bio Link':'#6B6BB0'};
+  window.imkTypeCol={'Long-form videos':'#BC0000','YouTube Shorts':'#E04848','Instagram Reels':'#00008C','Instagram bio link':'#6B6BB0'};
+})();
+</script>
+
+<script>
+(function(){
+  const W='id=ALL%7CTOTAL';
+  const fmt=(f,v)=>f==='revenue'?window.imkShort(v):window.imkN(v);
+  const unload=(el,d)=>{if(d.status!=='loading')el.classList.remove('dash-skeleton');};
+  const E=window.imkEl,M=window.imkMark;
+  const monthsOf=d=>d.data.filter(r=>r.platform==='TOTAL'&&r.month!=='ALL').map(r=>r.month);
+
+  dash.onData(()=>{
+    document.querySelectorAll('.ccard').forEach(c=>{c.style.setProperty('--pc',window.imkCol(c.dataset.who));c.style.setProperty('--pg',window.imkCol(c.dataset.who));});
+  });
+
+  dash.draw('period',el=>{
+    const d=dash.data('pivot');
+    if(d.status!=='ok'){el.textContent='—';return;}
+    const ms=monthsOf(d);if(!ms.length){el.textContent='—';return;}
+    const a=window.imkMon(ms[0],'%B %Y'),b=window.imkMon(ms[ms.length-1],'%B %Y');
+    el.textContent=ms.length>1?a+' – '+b:a;
+  });
+  dash.draw('foot',el=>{
+    const d=dash.data('fresh');
+    let when='';
+    if(d.status==='ok'&&Array.isArray(d.meta)){const m=d.meta.find(x=>x&&x.label==='Inputs');if(m&&typeof m.value==='string'){const k=m.value.match(/pulled ([^;]+)/);if(k)when=k[1];}}
+    el.textContent='HYROS data'+(when?' as of '+when:'')+' · Refreshes every morning · Tracking sheet: Social Media Sheet';
+  });
+
+  dash.draw('kbig',el=>{
+    const d=dash.data('pivot');
+    if(d.status!=='ok'){el.textContent='—';unload(el,d);return;}
+    el.classList.remove('dash-skeleton');
+    const f=el.dataset.f,row=d.data.find(r=>r.id==='ALL|TOTAL');
+    M(el,'pivot','total_'+f,W);
+    el.textContent=fmt(f,row['total_'+f]);
+  });
+  dash.draw('ksplit',el=>{
+    const d=dash.data('pivot');el.replaceChildren();
+    if(d.status!=='ok')return;
+    const f=el.dataset.f,r=d.data.find(x=>x.id==='ALL|TOTAL');
+    const a=r['indu_'+f],b=r['mitesh_'+f],t=a+b||1;
+    const bar=E('div',null,'splitbar');
+    const i1=document.createElement('i');i1.style.width=(a/t*100)+'%';i1.style.background=window.IMKG[0];
+    const i2=document.createElement('i');i2.style.width=(b/t*100)+'%';i2.style.background=window.IMKG[1];
+    bar.append(i1,i2);
+    const lbl=E('div',null,'splitlbl');
+    const s1=E('span');const d1=E('i',null,'dot');d1.style.background=window.IMKC[0];s1.append(d1,'Indu ',M(E('b',fmt(f,a)),'pivot','indu_'+f,W));
+    const s2=E('span');const d2=E('i',null,'dot');d2.style.background=window.IMKC[1];s2.append(d2,'Mitesh ',M(E('b',fmt(f,b)),'pivot','mitesh_'+f,W));
+    lbl.append(s1,s2);el.append(bar,lbl);
+  });
+
+  dash.draw('pcard',el=>{
+    const d=dash.data('pivot'),s=dash.data('sample');el.replaceChildren();
+    const who=el.dataset.who,name=el.dataset.name;
+    el.style.setProperty('--pc',window.imkCol(who));el.style.setProperty('--pg',window.imkCol(who));
+    const hd=E('div',null,'phd');hd.append(E('div',name==='Indu'?'IA':'MK','avatar'),E('h3',window.imkWho(name)));el.append(hd);
+    if(d.status!=='ok'){el.append(E('p',d.status==='error'?'Could not load.':'—','muted'));return;}
+    const r=d.data.find(x=>x.id==='ALL|TOTAL');
+    const g=E('div',null,'pstats');
+    [['leads','New leads'],['sales','Sales'],['revenue','Revenue']].forEach(([f,l])=>{
+      const c=E('div');c.append(E('div',l,'pl'),M(E('div',fmt(f,r[who+'_'+f]),'pv'),'pivot',who+'_'+f,W));g.append(c);
+    });
+    el.append(g);
+    const pm=E('div',null,'pmonths');
+    monthsOf(d).forEach(m=>{
+      const row=d.data.find(x=>x.id===m+'|TOTAL');const c=E('div',null,'pm');
+      c.append(E('div',window.imkMon(m)+' revenue','pl'),M(E('div',window.imkShort(row[who+'_revenue']),'pmv'),'pivot',who+'_revenue','id='+m+'%7CTOTAL'));pm.append(c);
+    });
+    el.append(pm);
+    if(s.status==='ok'){
+      const o=s.data.find(x=>x.person===name);
+      if(o){const p=E('div',null,'old');p.append('Earlier sheet report (Sep–Nov): ',M(E('span',window.imkN(o.leads)),'sample','leads','person='+name),' leads · ',M(E('span',window.imkN(o.sales)),'sample','sales','person='+name),' sales · ',M(E('span',window.imkINR(o.revenue)),'sample','revenue','person='+name));el.append(p);}
+    }
+  });
+
+  dash.draw('legend',el=>{
+    el.replaceChildren();
+    [['Indu Agrawal',window.IMKG[0]],['Mitesh Khatri',window.IMKG[1]]].forEach(([n,c])=>{const s=E('span');const dd=E('i');dd.style.background=c;s.append(dd,n);el.append(s);});
+  });
+
+  dash.draw('bars',{
+    mount:el=>{
+      document.querySelectorAll('#seg-metric button').forEach(b=>b.addEventListener('click',()=>{
+        window.imkUI.metric=b.dataset.metric;
+        document.querySelectorAll('#seg-metric button').forEach(x=>x.classList.toggle('on',x===b));
+        dash.draw('bars');
+      }));
+      return {};
+    },
+    update:el=>{
+      const d=dash.data('pivot');el.replaceChildren();
+      if(d.status!=='ok'){if(d.status==='error')el.append(E('p','Could not load this chart.','muted'));return;}
+      const metric=window.imkUI.metric;
+      const ser=[['indu','Indu Agrawal','gi',window.IMKC[0],'#5C0000'],['mitesh','Mitesh Khatri','gm',window.IMKC[1],'#000040']];
+      const data=monthsOf(d).map(m=>{const r=d.data.find(x=>x.id===m+'|TOTAL');const l=window.imkMon(m,'%B');return {l,vals:ser.map(([k,n,gid])=>({k,n,gid,l,v:r[k+'_'+metric]}))};});
+      const W2=Math.max(el.clientWidth,280),H=280,mb=30,mt=24;
+      const short=v=>metric==='revenue'?(v>=1e5?(v/1e5).toFixed(1)+'L':v>=1e3?Math.round(v/1e3)+'k':String(v)):window.imkN(v);
+      const y=d3.scaleLinear().domain([0,d3.max(data,x=>d3.max(x.vals,v=>v.v))||1]).nice().range([H-mb,mt]);
+      const svg=d3.select(el).append('svg').attr('width',W2).attr('height',H).attr('role','img').attr('aria-label',metric+' per month, Indu Agrawal vs Mitesh Khatri');
+      const defs=svg.append('defs');
+      ser.forEach(([k,n,gid,dark,light])=>{const lg=defs.append('linearGradient').attr('id','imk-'+gid).attr('x1',0).attr('y1',1).attr('x2',0).attr('y2',0);lg.append('stop').attr('offset','0%').attr('stop-color',dark);lg.append('stop').attr('offset','100%').attr('stop-color',light);});
+      const ax=svg.append('g').call(d3.axisLeft(y).ticks(4).tickFormat(short).tickSize(0));
+      let ml=0;ax.selectAll('text').each(function(){ml=Math.max(ml,this.getComputedTextLength());});ml+=12;
+      ax.attr('transform',`translate(${ml},0)`);ax.select('.domain').remove();
+      svg.insert('g',':first-child').selectAll('line').data(y.ticks(4)).join('line').attr('x1',ml).attr('x2',W2).attr('y1',y).attr('y2',y).style('stroke','var(--cds-chart-grid)');
+      const x0=d3.scaleBand().domain(data.map(x=>x.l)).range([ml,W2]).padding(0.3);
+      const x1=d3.scaleBand().domain(ser.map(s=>s[0])).range([0,x0.bandwidth()]).padding(0.08);
+      svg.append('g').attr('transform',`translate(0,${H-mb})`).call(d3.axisBottom(x0).tickSize(0).tickPadding(10)).call(g=>g.select('.domain').style('stroke','var(--cds-chart-axis)'));
+      const tip=E('div',null,'tip');tip.hidden=true;el.append(tip);
+      const g=svg.append('g').selectAll('g').data(data).join('g').attr('transform',x=>`translate(${x0(x.l)},0)`);
+      g.selectAll('rect').data(x=>x.vals).join('rect')
+        .attr('x',v=>x1(v.k)).attr('width',x1.bandwidth()).attr('y',v=>y(v.v)).attr('height',v=>Math.max(0,y(0)-y(v.v))).attr('rx',5).attr('fill',v=>'url(#imk-'+v.gid+')')
+        .on('pointermove',(e,v)=>{const [px,py]=d3.pointer(e,el);tip.hidden=false;tip.textContent=`${v.n} · ${v.l}: ${metric==='revenue'?window.imkINR(v.v):window.imkN(v.v)+' '+metric}`;tip.style.left=Math.max(0,Math.min(px+12,W2-210))+'px';tip.style.top=Math.max(0,py-36)+'px';})
+        .on('pointerleave',()=>{tip.hidden=true;});
+      g.selectAll('text.vl').data(x=>x.vals).join('text').attr('class','vl').attr('x',v=>x1(v.k)+x1.bandwidth()/2).attr('y',v=>y(v.v)-7).attr('text-anchor','middle').text(v=>short(v.v));
+    }
+  });
+
+  dash.draw('pmseg',el=>{
+    const d=dash.data('pivot');el.replaceChildren();
+    if(d.status!=='ok')return;
+    const opts=[['ALL','All months']].concat(monthsOf(d).map(m=>[m,window.imkMon(m)]));
+    if(!opts.some(o=>o[0]===window.imkUI.month))window.imkUI.month='ALL';
+    opts.forEach(([v,l])=>{const b=E('button',l);b.type='button';if(v===window.imkUI.month)b.className='on';b.addEventListener('click',()=>{window.imkUI.month=v;dash.draw('pmseg');dash.draw('ptable');});el.append(b);});
+  });
+  dash.draw('ptable',tb=>{
+    const d=dash.data('pivot');tb.replaceChildren();
+    if(d.status!=='ok'){if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=10;td.textContent='Could not load this table.';}return;}
+    const m=window.imkUI.month;
+    for(const p of ['YouTube','Instagram','Instagram Bio Link','TOTAL']){
+      const r=d.data.find(x=>x.id===m+'|'+p);if(!r)continue;
+      const tr=tb.insertRow();tr.dataset.key=encodeURIComponent(r.id);if(p==='TOTAL')tr.className='tot';
+      const c0=tr.insertCell();
+      if(p==='TOTAL'){c0.textContent='Total';}
+      else{const s=E('span',null,'plat');const ic=document.createElement('i');ic.style.background=window.imkPlatCol[p];s.append(ic,r.platform);c0.append(s);}
+      for(const w of ['indu','mitesh','total']){
+        const gcls=w==='indu'?'gi':w==='mitesh'?'gm':'gt';
+        const c1=tr.insertCell();c1.className='sep '+gcls;c1.textContent=window.imkN(r[w+'_leads']);
+        const c2=tr.insertCell();c2.className=gcls;c2.textContent=window.imkN(r[w+'_sales']);
+        const c3=tr.insertCell();c3.className=gcls+' rev';c3.textContent=window.imkINR(r[w+'_revenue']);
+        [[c1,r[w+'_leads']],[c2,r[w+'_sales']],[c3,r[w+'_revenue']]].forEach(([c,v])=>{if(!v)c.classList.add('zero');});
+      }
+    }
+  });
+
+  dash.draw('emseg',el=>{
+    const d=dash.data('format_eff');el.replaceChildren();
+    if(d.status!=='ok')return;
+    const ms=Array.from(new Set(d.data.map(r=>r.month))).sort().slice(-3);
+    if(!ms.length)return;
+    if(!ms.includes(window.imkUI.emonth))window.imkUI.emonth=ms[ms.length-1];
+    ms.forEach(m=>{const b=E('button',window.imkMon(m));b.type='button';if(m===window.imkUI.emonth)b.className='on';b.addEventListener('click',()=>{window.imkUI.emonth=m;dash.draw('emseg');dash.draw('efftable');dash.draw('efftot');});el.append(b);});
+  });
+  dash.draw('efftable',tb=>{
+    const d=dash.data('format_eff');tb.replaceChildren();
+    if(d.status!=='ok'){if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=6;td.textContent='Could not load this table.';}return;}
+    const em=(()=>{const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();return ms.includes(window.imkUI.emonth)?window.imkUI.emonth:ms[ms.length-1];})();
+    const maxL=d3.max(d.data.filter(r=>r.month===em),r=>r.leads_per_video)||1;
+    for(const r of d.data.filter(x=>x.person===tb.dataset.who&&x.month===em)){
+      const tr=tb.insertRow();tr.dataset.key=encodeURIComponent(r.id);
+      const t=tr.insertCell();const s0=E('span',null,'ctype');const ic=document.createElement('i');ic.style.background=window.imkTypeCol[r.type]||'#999';s0.append(ic,r.type);t.append(s0);
+      tr.insertCell().textContent=r.videos?window.imkN(r.videos):'—';
+      tr.insertCell().textContent=window.imkN(r.leads);
+      const lc=tr.insertCell();
+      if(r.videos){const w=E('div',null,'lpp');const bar=E('div',null,'bar');const bi=document.createElement('i');bi.style.width=(r.leads_per_video/maxL*100)+'%';bar.append(bi);w.append(bar,E('span',r.leads_per_video.toFixed(1)));lc.append(w);}
+      else lc.textContent='—';
+      const s=tr.insertCell();s.textContent=window.imkN(r.sales);if(!r.sales)s.classList.add('zero');
+      const v=tr.insertCell();v.className='rev';v.textContent=window.imkINR(r.revenue);if(!r.revenue)v.classList.add('zero');
+    }
+  });
+  dash.draw('efftot',el=>{
+    const d=dash.data('format_eff');el.replaceChildren();
+    if(d.status!=='ok')return;
+    const em=(()=>{const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();return ms.includes(window.imkUI.emonth)?window.imkUI.emonth:ms[ms.length-1];})();
+    const rows=d.data.filter(x=>x.person===el.dataset.who&&x.month===em);
+    el.append(E('b',window.imkN(d3.sum(rows,r=>r.videos))),' posts · ',E('b',window.imkINR(d3.sum(rows,r=>r.revenue))));
+  });
+
+  const filtered=d=>d.data.filter(r=>(!window.imkUI.who||r.person===window.imkUI.who)&&(!window.imkUI.plat||r.platform===window.imkUI.plat)&&(r.leads>0||r.sales>0));
+  const bindFilters=()=>{
+    document.querySelectorAll('#vid-who').forEach(s=>s.addEventListener('change',()=>{window.imkUI.who=s.value;dash.draw('ranking');dash.draw('vtable');}));
+    document.querySelectorAll('#vid-plat').forEach(s=>s.addEventListener('change',()=>{window.imkUI.plat=s.value;dash.draw('ranking');dash.draw('vtable');}));
+  };
+  dash.draw('ranking',{
+    mount:el=>{bindFilters();return {};},
+    update:el=>{
+      const d=dash.data('video_totals');el.replaceChildren();
+      if(d.status!=='ok'){el.append(E('p',d.status==='error'?'Could not load the list.':'—','muted'));return;}
+      const rows=filtered(d).slice(0,10);
+      if(!rows.length){el.append(E('p','No leads or sales for this choice.','muted'));return;}
+      const maxRev=d3.max(rows,r=>r.revenue)||1,maxLeads=d3.max(rows,r=>r.leads)||1;
+      rows.forEach((r,i)=>{
+        const row=E('div',null,'rrow');const main=E('div',null,'rmain');
+        main.append(M(E('div',r.title||r.tag,'rtitle'),'video_totals','title','tag='+encodeURIComponent(r.tag)));
+        main.append(E('div',window.imkWho(r.person)+' · '+r.format+' · '+r.video_date+' · '+r.tag,'rmeta'));
+        const bar=E('div',null,'rbar');const bi=document.createElement('i');
+        bi.style.width=(r.revenue?r.revenue/maxRev:r.leads/maxLeads*0.3)*100+'%';bi.style.background=window.imkGrad(r.person);bar.append(bi);main.append(bar);
+        const val=E('div',null,'rval');
+        val.append(M(E('b',window.imkINR(r.revenue)),'video_totals','revenue','tag='+encodeURIComponent(r.tag)));
+        const sub=E('span');sub.append(M(E('span',String(r.sales)),'video_totals','sales','tag='+encodeURIComponent(r.tag)),' sales · ',M(E('span',window.imkN(r.leads)),'video_totals','leads','tag='+encodeURIComponent(r.tag)),' leads');
+        val.append(sub);
+        row.append(E('div',String(i+1),'rnum'),main,val);el.append(row);
+      });
+    }
+  });
+  dash.draw('vtable',tb=>{
+    const d=dash.data('video_totals');tb.replaceChildren();
+    if(d.status!=='ok'){if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=8;td.textContent='Could not load this table.';}return;}
+    const rows=filtered(d);
+    if(!rows.length){const td=tb.insertRow().insertCell();td.colSpan=8;td.textContent='No leads or sales for this choice.';return;}
+    for(const r of rows){
+      const tr=tb.insertRow();
+      [r.video_date,window.imkWho(r.person),r.format,r.title||'—',r.tag].forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;td.className=i===3?'t':'l';});
+      tr.insertCell().textContent=window.imkN(r.leads);
+      const s=tr.insertCell();s.textContent=window.imkN(r.sales);if(!r.sales)s.classList.add('zero');
+      const v=tr.insertCell();v.textContent=window.imkINR(r.revenue);if(!r.revenue)v.classList.add('zero');
+    }
+  });
+
+  dash.draw('tmseg',el=>{
+    const d=dash.data('top3');el.replaceChildren();
+    if(d.status!=='ok')return;
+    const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();
+    if(!ms.length)return;
+    if(!ms.includes(window.imkUI.tmonth))window.imkUI.tmonth=ms[ms.length-1];
+    ms.forEach(m=>{const b=E('button',window.imkMon(m));b.type='button';if(m===window.imkUI.tmonth)b.className='on';b.addEventListener('click',()=>{window.imkUI.tmonth=m;dash.draw('tmseg');dash.draw('top3');});el.append(b);});
+  });
+  dash.draw('top3',{
+    mount:el=>{
+      document.querySelectorAll('#seg-tperson button').forEach(b=>b.addEventListener('click',()=>{
+        window.imkUI.tperson=b.dataset.tperson;
+        document.querySelectorAll('#seg-tperson button').forEach(x=>x.classList.toggle('on',x===b));
+        dash.draw('top3');
+      }));
+      return {};
+    },
+    update:el=>{
+      const d=dash.data('top3'),t=dash.data('thumbs');el.replaceChildren();
+      if(d.status!=='ok'){if(d.status==='error')el.append(E('p','Could not load the top videos.','muted'));return;}
+      const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();
+      const m=ms.includes(window.imkUI.tmonth)?window.imkUI.tmonth:ms[ms.length-1],who=window.imkUI.tperson||'ALL';
+      const tm={};if(t.status==='ok')t.data.forEach(r=>{tm[r.tag]=r;});
+      const rows=d.data.filter(r=>r.month===m&&r.who===who);
+      if(!rows.length){el.append(E('p','No YouTube results this month.','muted'));return;}
+      rows.forEach(r=>{
+        const c=E('div',null,'vc');const info=tm[r.tag];
+        const linkOk=info&&typeof info.link==='string'&&info.link.startsWith('https://');
+        const th=document.createElement(linkOk?'a':'div');th.className='th';
+        if(linkOk){th.href=info.link;th.target='_blank';th.rel='noopener';}
+        if(info&&typeof info.thumb==='string'&&info.thumb.startsWith('/_blob/')){const img=document.createElement('img');img.src=info.thumb;img.alt=r.title||r.tag;img.loading='lazy';th.append(img);}
+        else th.append(E('div','No thumbnail','noimg'));
+        th.append(E('span','#'+r.rank,'rk'+(r.rank===1?' r1':'')));
+        const bd=E('div',null,'bd');
+        bd.append(M(E('div',r.title||r.tag,'tt'),'top3','title','id='+encodeURIComponent(r.id)));
+        const w=E('div',null,'who');const dt=E('i',null,'dot');dt.style.background=window.imkCol(r.person);w.append(dt,window.imkWho(r.person)+' · '+r.format);bd.append(w);
+        const sc=E('div',null,'sc');
+        [['Leads','leads',window.imkN],['Sales','sales',window.imkN],['Revenue','revenue',window.imkShort]].forEach(([l,f,fn])=>{const x=E('div');x.append(E('div',l,'l'),M(E('div',fn(r[f]),'v'),'top3',f,'id='+encodeURIComponent(r.id)));sc.append(x);});
+        bd.append(sc);c.append(th,bd);el.append(c);
+      });
+    }
+  });
+
+  dash.draw('takeaways',el=>{
+    const d=dash.data('highlights'),p=dash.data('pivot');el.replaceChildren();
+    if(d.status!=='ok'){unload(el,d);if(d.status==='error')el.append(E('li','Could not load the takeaways.'));return;}
+    el.classList.remove('dash-skeleton');
+    const h=d.data[0];
+    const ms=p.status==='ok'?monthsOf(p):[];
+    const span=ms.length?(ms.length>1?window.imkMon(ms[0],'%B')+' to '+window.imkMon(ms[ms.length-1],'%B %Y'):window.imkMon(ms[0],'%B %Y')):'this period';
+    const b=(field,txt)=>M(E('b',txt),'highlights',field,0);
+    const items=[
+      ['Overall: ','From '+span+' the video links brought ',b('total_leads',window.imkN(h.total_leads)),' new leads, ',b('total_sales',window.imkN(h.total_sales)),' sales from new customers and ',b('total_revenue',window.imkINR(h.total_revenue)),' in revenue.'],
+      ['Leads vs revenue: ','Indu Agrawal brought ',b('indu_leads_share',h.indu_leads_share+'%'),' of all new leads, while Mitesh Khatri brought ',b('mitesh_rev_share',h.mitesh_rev_share+'%'),' of the revenue.'],
+      ['Best video for revenue: ','“'+(h.top_title||'')+'” ('+window.imkWho(h.top_person)+') made ',b('top_revenue',window.imkINR(h.top_revenue)),' from ',b('top_sales',String(h.top_sales||0)),' sales, which is ',b('top_share',h.top_share+'%'),' of all revenue. One big order like this can swing a whole month.'],
+      ['Best video for leads: ','“'+(h.toplead_title||'')+'” ('+window.imkWho(h.toplead_person)+') brought ',b('toplead_leads',window.imkN(h.toplead_leads)),' new leads, the most of any video.'],
+      ['Best month: ',h.best_month+' had the highest revenue at ',b('best_month_revenue',window.imkINR(h.best_month_revenue)),'; '+h.best_lead_month+' brought the most leads (',b('best_lead_month_leads',window.imkN(h.best_lead_month_leads)),').'],
+      ['Long-form works best: ','A long-form video brings about ',b('longform_lpp',String(h.longform_lpp)),' new leads per post, against ',b('shorts_lpp',String(h.shorts_lpp)),' for a YouTube Short.'],
+      ['YouTube leads, Instagram lags: ','YouTube gave ',b('yt_lead_share',h.yt_lead_share+'%'),' of leads and ',b('yt_rev_share',h.yt_rev_share+'%'),' of revenue. Instagram reels brought only ',b('insta_leads',window.imkN(h.insta_leads)),' leads and ',b('insta_sales',window.imkN(h.insta_sales)),' sales, as most reels have no tracked link.']
+    ];
+    items.forEach((parts,i)=>{
+      const li=E('li');const n=E('span',String(i+1),'n');const pp=E('p');
+      pp.append(E('span',parts[0],'lead'),...parts.slice(1));
+      li.append(n,pp);el.append(li);
+    });
+  });
+})();
+</script>
