@@ -133,9 +133,14 @@
 .imk details.how summary{cursor:pointer;font-weight:600;color:var(--color-fg)}
 .imk details.how li{margin:6px 0;line-height:1.55}
 .imk .foot{font-size:12px;color:var(--color-fg-muted)}
+.imk .rangebar{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 14px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,40,.06);width:max-content;max-width:100%;margin-bottom:-24px}
+.imk .rangebar .rl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--color-fg)}
+.imk .rangebar .rw{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--color-fg-muted)}
+.imk .rangebar .rreset{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:#00008C;cursor:pointer;text-decoration:underline;padding:0}
 </style>
 
 <div class="imk">
+  <div class="rangebar" id="range" data-draw="range"></div>
   <header class="hero" id="top">
     <div class="brand"><i></i>IMK · HYROS Tracking</div>
     <h1>IMK Social Media Report</h1>
@@ -260,13 +265,14 @@
 
 <script>
 (function(){
+  window.imkF={};
   const PLAT=['YouTube','Instagram','Instagram Bio Link','TOTAL'];
   window.imkMonths=rows=>Array.from(new Set(rows.map(x=>x.month))).sort();
   dash.calc('pivot',{
     title:'Totals by month and platform',
     description:'New leads, sales and revenue per person, platform and month; ALL = every month shown.',
     inputs:['fresh'],
-    fn:(fresh)=>{
+    fn:window.imkF.pivot=(fresh)=>{
       const out=[];const months=Array.from(new Set(fresh.map(x=>x.month))).sort();
       for(const m of months.concat(['ALL'])){
         for(const p of ['YouTube','Instagram','Instagram Bio Link','TOTAL']){
@@ -287,7 +293,7 @@
     title:'Results per video tag',
     description:'New leads, sales and revenue added up per tag over every month shown, best first.',
     inputs:['fresh'],
-    fn:(fresh)=>{
+    fn:window.imkF.video_totals=(fresh)=>{
       const g=d3.group(fresh,x=>x.tag);
       return Array.from(g,([tag,rows])=>({tag,person:rows[0].person,platform:rows[0].platform,format:rows[0].format,video_date:rows[0].video_date,title:rows[0].title,
         leads:d3.sum(rows,x=>+x.leads),sales:d3.sum(rows,x=>+x.sales),revenue:Math.round(d3.sum(rows,x=>+x.revenue))}))
@@ -298,7 +304,7 @@
     title:'Posts vs results per content type',
     description:'Per month: posts from the tracking sheet next to new leads, sales and revenue of that content type.',
     inputs:['fresh','posting'],
-    fn:(fresh,posting)=>{
+    fn:window.imkF.format_eff=(fresh,posting)=>{
       const map={'Long-form videos':'Long Form','YouTube Shorts':'YT Shorts','Instagram Reels':'Insta Reel'};
       const F=fresh,P=posting,out=[];
       for(const m of Array.from(new Set(F.map(x=>x.month))).sort()){
@@ -322,7 +328,7 @@
     title:'Key takeaway figures',
     description:'Top videos, best month and platform shares used in the takeaways.',
     inputs:['pivot','video_totals','format_eff'],
-    fn:(pivot,videos,eff)=>{
+    fn:window.imkF.highlights=(pivot,videos,eff)=>{
       const t=pivot.find(r=>r.id==='ALL|TOTAL');
       const top=videos[0]||{};
       const topLead=videos.slice().sort((a,b)=>b.leads-a.leads)[0]||{};
@@ -353,7 +359,7 @@
     title:'Top 3 YouTube videos per month',
     description:'For each month and person, the three YouTube video links with the most revenue from new customers, then sales, then leads.',
     inputs:['fresh'],
-    fn:(fresh)=>{
+    fn:window.imkF.top3=(fresh)=>{
       const out=[];const months=Array.from(new Set(fresh.map(x=>x.month))).sort();
       for(const who of ['ALL','Indu','Mitesh']){
         for(const m of months){
@@ -386,15 +392,56 @@
   const W='id=ALL%7CTOTAL';
   const fmt=(f,v)=>f==='revenue'?window.imkShort(v):window.imkN(v);
   const unload=(el,d)=>{if(d.status!=='loading')el.classList.remove('dash-skeleton');};
-  const E=window.imkEl,M=window.imkMark;
+  const E=window.imkEl;
+  const ranged=()=>!!(window.imkUI.from||window.imkUI.to);
+  const M=(el,...a)=>ranged()?el:window.imkMark(el,...a);
   const monthsOf=d=>d.data.filter(r=>r.platform==='TOTAL'&&r.month!=='ALL').map(r=>r.month);
+  let vKey=null,vF=null,vP=null,vC=null;
+  const V=n=>{
+    const f=dash.data('fresh'),p=dash.data('posting');
+    if(f.status!=='ok')return {status:f.status,data:[]};
+    const ui=window.imkUI,k=(ui.from||'')+'|'+(ui.to||'');
+    const pd=p.status==='ok'?p.data:[];
+    if(k!==vKey||f.data!==vF||pd!==vP){
+      const inR=r=>(!ui.from||r.month>=ui.from)&&(!ui.to||r.month<=ui.to);
+      const F=f.data.filter(inR),P=pd.filter(inR),X=window.imkF;
+      const pv=X.pivot(F),vt=X.video_totals(F),ef=X.format_eff(F,P);
+      vC={pivot:pv,video_totals:vt,format_eff:ef,highlights:X.highlights(pv,vt,ef),top3:X.top3(F)};
+      vKey=k;vF=f.data;vP=pd;
+    }
+    return {status:'ok',data:vC[n]};
+  };
+  const ALLDRAWS=['range','period','kbig','ksplit','pcard','bars','pmseg','ptable','emseg','efftable','efftot','ranking','vtable','tmseg','top3','takeaways'];
+  dash.draw('range',el=>{
+    const d=dash.data('fresh');el.replaceChildren();
+    if(d.status!=='ok')return;
+    const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();
+    if(!ms.length)return;
+    const ui=window.imkUI;
+    el.append(E('span','Date range','rl'));
+    const mk=(which,label)=>{
+      const w=E('label',null,'rw');w.append(E('span',label,'rs'));
+      const sel=document.createElement('select');sel.className='dash-select';sel.setAttribute('aria-label',label+' month');
+      ms.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=window.imkMon(m,'%b %Y');sel.append(o);});
+      sel.value=(which==='from'?ui.from:ui.to)||(which==='from'?ms[0]:ms[ms.length-1]);
+      sel.addEventListener('change',()=>{
+        let a=which==='from'?sel.value:(ui.from||ms[0]),b=which==='to'?sel.value:(ui.to||ms[ms.length-1]);
+        if(a>b){if(which==='from')b=a;else a=b;}
+        ui.from=a===ms[0]?null:a;ui.to=b===ms[ms.length-1]?null:b;
+        ALLDRAWS.forEach(n=>dash.draw(n));
+      });
+      w.append(sel);return w;
+    };
+    el.append(mk('from','From'),mk('to','To'));
+    if(ranged()){const r=E('button','Show all',' rreset');r.type='button';r.addEventListener('click',()=>{ui.from=null;ui.to=null;ALLDRAWS.forEach(n=>dash.draw(n));});el.append(r);}
+  });
 
   dash.onData(()=>{
     document.querySelectorAll('.ccard').forEach(c=>{c.style.setProperty('--pc',window.imkCol(c.dataset.who));c.style.setProperty('--pg',window.imkCol(c.dataset.who));});
   });
 
   dash.draw('period',el=>{
-    const d=dash.data('pivot');
+    const d=V('pivot');
     if(d.status!=='ok'){el.textContent='—';return;}
     const ms=monthsOf(d);if(!ms.length){el.textContent='—';return;}
     const a=window.imkMon(ms[0],'%B %Y'),b=window.imkMon(ms[ms.length-1],'%B %Y');
@@ -408,7 +455,7 @@
   });
 
   dash.draw('kbig',el=>{
-    const d=dash.data('pivot');
+    const d=V('pivot');
     if(d.status!=='ok'){el.textContent='—';unload(el,d);return;}
     el.classList.remove('dash-skeleton');
     const f=el.dataset.f,row=d.data.find(r=>r.id==='ALL|TOTAL');
@@ -416,7 +463,7 @@
     el.textContent=fmt(f,row['total_'+f]);
   });
   dash.draw('ksplit',el=>{
-    const d=dash.data('pivot');el.replaceChildren();
+    const d=V('pivot');el.replaceChildren();
     if(d.status!=='ok')return;
     const f=el.dataset.f,r=d.data.find(x=>x.id==='ALL|TOTAL');
     const a=r['indu_'+f],b=r['mitesh_'+f],t=a+b||1;
@@ -431,7 +478,7 @@
   });
 
   dash.draw('pcard',el=>{
-    const d=dash.data('pivot'),s=dash.data('sample');el.replaceChildren();
+    const d=V('pivot'),s=dash.data('sample');el.replaceChildren();
     const who=el.dataset.who,name=el.dataset.name;
     el.style.setProperty('--pc',window.imkCol(who));el.style.setProperty('--pg',window.imkCol(who));
     const hd=E('div',null,'phd');hd.append(E('div',name==='Indu'?'IA':'MK','avatar'),E('h3',window.imkWho(name)));el.append(hd);
@@ -469,7 +516,7 @@
       return {};
     },
     update:el=>{
-      const d=dash.data('pivot');el.replaceChildren();
+      const d=V('pivot');el.replaceChildren();
       if(d.status!=='ok'){if(d.status==='error')el.append(E('p','Could not load this chart.','muted'));return;}
       const metric=window.imkUI.metric;
       const ser=[['indu','Indu Agrawal','gi',window.IMKC[0],'#5C0000'],['mitesh','Mitesh Khatri','gm',window.IMKC[1],'#000040']];
@@ -498,14 +545,14 @@
   });
 
   dash.draw('pmseg',el=>{
-    const d=dash.data('pivot');el.replaceChildren();
+    const d=V('pivot');el.replaceChildren();
     if(d.status!=='ok')return;
     const opts=[['ALL','All months']].concat(monthsOf(d).map(m=>[m,window.imkMon(m)]));
     if(!opts.some(o=>o[0]===window.imkUI.month))window.imkUI.month='ALL';
     opts.forEach(([v,l])=>{const b=E('button',l);b.type='button';if(v===window.imkUI.month)b.className='on';b.addEventListener('click',()=>{window.imkUI.month=v;dash.draw('pmseg');dash.draw('ptable');});el.append(b);});
   });
   dash.draw('ptable',tb=>{
-    const d=dash.data('pivot');tb.replaceChildren();
+    const d=V('pivot');tb.replaceChildren();
     if(d.status!=='ok'){if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=10;td.textContent='Could not load this table.';}return;}
     const m=window.imkUI.month;
     for(const p of ['YouTube','Instagram','Instagram Bio Link','TOTAL']){
@@ -525,7 +572,7 @@
   });
 
   dash.draw('emseg',el=>{
-    const d=dash.data('format_eff');el.replaceChildren();
+    const d=V('format_eff');el.replaceChildren();
     if(d.status!=='ok')return;
     const ms=Array.from(new Set(d.data.map(r=>r.month))).sort().slice(-3);
     if(!ms.length)return;
@@ -533,7 +580,7 @@
     ms.forEach(m=>{const b=E('button',window.imkMon(m));b.type='button';if(m===window.imkUI.emonth)b.className='on';b.addEventListener('click',()=>{window.imkUI.emonth=m;dash.draw('emseg');dash.draw('efftable');dash.draw('efftot');});el.append(b);});
   });
   dash.draw('efftable',tb=>{
-    const d=dash.data('format_eff');tb.replaceChildren();
+    const d=V('format_eff');tb.replaceChildren();
     if(d.status!=='ok'){if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=6;td.textContent='Could not load this table.';}return;}
     const em=(()=>{const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();return ms.includes(window.imkUI.emonth)?window.imkUI.emonth:ms[ms.length-1];})();
     const maxL=d3.max(d.data.filter(r=>r.month===em),r=>r.leads_per_video)||1;
@@ -550,7 +597,7 @@
     }
   });
   dash.draw('efftot',el=>{
-    const d=dash.data('format_eff');el.replaceChildren();
+    const d=V('format_eff');el.replaceChildren();
     if(d.status!=='ok')return;
     const em=(()=>{const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();return ms.includes(window.imkUI.emonth)?window.imkUI.emonth:ms[ms.length-1];})();
     const rows=d.data.filter(x=>x.person===el.dataset.who&&x.month===em);
@@ -565,7 +612,7 @@
   dash.draw('ranking',{
     mount:el=>{bindFilters();return {};},
     update:el=>{
-      const d=dash.data('video_totals');el.replaceChildren();
+      const d=V('video_totals');el.replaceChildren();
       if(d.status!=='ok'){el.append(E('p',d.status==='error'?'Could not load the list.':'—','muted'));return;}
       const rows=filtered(d).slice(0,10);
       if(!rows.length){el.append(E('p','No leads or sales for this choice.','muted'));return;}
@@ -585,7 +632,7 @@
     }
   });
   dash.draw('vtable',tb=>{
-    const d=dash.data('video_totals');tb.replaceChildren();
+    const d=V('video_totals');tb.replaceChildren();
     if(d.status!=='ok'){if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=8;td.textContent='Could not load this table.';}return;}
     const rows=filtered(d);
     if(!rows.length){const td=tb.insertRow().insertCell();td.colSpan=8;td.textContent='No leads or sales for this choice.';return;}
@@ -599,7 +646,7 @@
   });
 
   dash.draw('tmseg',el=>{
-    const d=dash.data('top3');el.replaceChildren();
+    const d=V('top3');el.replaceChildren();
     if(d.status!=='ok')return;
     const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();
     if(!ms.length)return;
@@ -616,7 +663,7 @@
       return {};
     },
     update:el=>{
-      const d=dash.data('top3'),t=dash.data('thumbs');el.replaceChildren();
+      const d=V('top3'),t=dash.data('thumbs');el.replaceChildren();
       if(d.status!=='ok'){if(d.status==='error')el.append(E('p','Could not load the top videos.','muted'));return;}
       const ms=Array.from(new Set(d.data.map(r=>r.month))).sort();
       const m=ms.includes(window.imkUI.tmonth)?window.imkUI.tmonth:ms[ms.length-1],who=window.imkUI.tperson||'ALL';
@@ -642,7 +689,7 @@
   });
 
   dash.draw('takeaways',el=>{
-    const d=dash.data('highlights'),p=dash.data('pivot');el.replaceChildren();
+    const d=V('highlights'),p=V('pivot');el.replaceChildren();
     if(d.status!=='ok'){unload(el,d);if(d.status==='error')el.append(E('li','Could not load the takeaways.'));return;}
     el.classList.remove('dash-skeleton');
     const h=d.data[0];
